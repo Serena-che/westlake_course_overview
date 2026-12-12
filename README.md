@@ -1,6 +1,6 @@
-# Courses Overview · Westlake High School
+# ChapQuest
 
-Courses Overview combines a searchable Westlake High School course directory with an interactive 3D campus tour. Browse courses for grades 9–12, visit teaching spaces, take classroom quizzes, talk with fictional guides, and play instruments in the Orchestra Room.
+**Play your way through Westlake.** ChapQuest combines a searchable Westlake High School course directory with an interactive 3D campus tour. Browse courses for grades 9–12, visit teaching spaces, take classroom quizzes, talk with fictional guides, and play instruments in the Orchestra Room.
 
 ## What you can explore
 

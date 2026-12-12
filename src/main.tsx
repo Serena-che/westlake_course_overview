@@ -146,7 +146,7 @@ function App(){
     <SceneBoundary><Scene {...location} started={started} flying={flying} thirdPerson={thirdPerson} speaker={npc?(npc.id===preview?.code?room:sharedRoom(npc.id)??npc.id)+'/'+npc.role:null} board={board} course={boardId} staffName={staff?.name} coursePreview={preview?.title} lesson={preview?.title??places.find(p=>p.id===boardId)?.lesson} onRoom={jump} heldInstrument={instrument} bowString={bowString} onInstrumentAudioError={setInstrumentError} onInstrument={name=>{if(chase)return;release();setBowString(1);setInstrumentError('');setInstrument(name);}} chaser={chase?.teacher??null} onCatch={()=>{if(chase){release();setPractice(chase.subject);setChase(null);}}} onQuiz={subject=>{if(!chase){if(preview){openPanel('courses',preview);return;}release();setQuiz(isCourseClassroom(room)?courses[room]:subject);}}} onTalk={talk} onAction={setAction} onPlace={setZone} onLock={active=>{setLocked(active);if(active)setStarted(true)}}/></SceneBoundary>
    </div>
    <header className="toolbar">
-    <div className="brand"><span className="crest">W</span><div><strong>Courses Overview</strong><span>Westlake High School</span></div></div>
+    <div className="brand"><span className="crest">W</span><div><strong>ChapQuest</strong><span>Westlake High School</span></div></div>
     <nav aria-label="Tour tools">
      {started&&<button aria-label="Flight mode" aria-pressed={flying} aria-keyshortcuts="F" title="Toggle flight (F)" onClick={()=>setFlying(active=>!active)}><Plane size={17}/><span>{flying?'Land':'Fly'}</span></button>}
      {started&&<button aria-label="Third-person view" aria-pressed={thirdPerson} aria-keyshortcuts="V" title="Toggle third-person view (V)" onClick={()=>setThirdPerson(active=>!active)}><Camera size={17}/><span>Third person</span></button>}
@@ -157,8 +157,8 @@ function App(){
    </header>
    {!started&&<section className="welcome">
     <p className="address">4100 WESTBANK DRIVE · AUSTIN, TX</p>
-    <h1>Courses Overview</h1>
-    <p>Walk the campus and visit the performing arts center and stadium. Click or tap a door to enter or a character to talk.</p>
+    <h1>ChapQuest</h1>
+    <p>Play your way through Westlake. Click or tap a door to enter or a character to talk.</p>
     <button className="primary" onClick={enterTour}><Footprints size={18}/> Start walking <ArrowRight size={17}/></button>
    </section>}
    {started&&!npc&&!instrument&&<span aria-hidden="true" className="reticle"/>}
@@ -178,7 +178,7 @@ function App(){
    </div>}
    <dialog ref={directory} aria-labelledby="panel-title">
     <button className="close" aria-label="Close" onClick={()=>directory.current?.close()}><X size={20}/></button>
-    <h2 id="panel-title">{panel==='places'?'Campus places':panel==='courses'?'Course guide':'About the tour'}</h2>
+    <h2 id="panel-title">{panel==='places'?'Campus places':panel==='courses'?'Course guide':'About ChapQuest'}</h2>
     {panel==='places'&&<>
      <p>Walk between locations or jump directly to a stop.</p>
      <div className="place-list">{landmarks.map(site=><button key={site.id} onClick={()=>visit(site.id)}>{site.label}<ArrowRight size={16}/></button>)}<button onClick={()=>visit('commonsBalcony')}>Commons balcony<ArrowRight size={16}/></button>{['orchestra','band','choir','csLab'].map(id=><button key={id} onClick={()=>visit(id)}>{places.find(place=>place.id===id)?.name}<ArrowRight size={16}/></button>)}</div>
