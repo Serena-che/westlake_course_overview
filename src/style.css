@@ -59,6 +59,9 @@ input{min-width:0;width:100%;border:1px solid #6f89ac;border-radius:5px;backgrou
 }
 .teacher-credit{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px}
 .teacher-credit a{font-weight:650}
+.course-list article .teacher-credit{margin:.45rem 0 .65rem}
+.zone .teacher-credit{margin-top:.38rem;display:grid;gap:.13rem;font-size:.73rem;color:#dce8f6}
+.zone .teacher-credit a{pointer-events:auto;color:#dce8f6;width:fit-content}
 
 dialog.conversation{inset:auto 0 max(18px,env(safe-area-inset-bottom));margin:0 auto;width:min(610px,calc(100vw - 24px));max-height:55dvh;border:1px solid #e4eaff3a;border-radius:10px;background:linear-gradient(135deg,#101b2aec,#102036f2);padding:15px 19px 13px;box-shadow:0 5px 24px #0004}
 .conversation::backdrop{background:transparent}

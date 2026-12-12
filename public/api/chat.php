@@ -22,7 +22,7 @@ if (!$place) {
         if ($course['code'] !== ($data['place'] ?? null)) continue;
         foreach ($places as $p) {
             if ($p['id'] !== $rooms[$course['department']]) continue;
-            $place = array_replace($p, ['lesson'=>$course['title'], 'topic'=>$course['overview']]);
+            $place = array_replace($p, ['lesson'=>$course['title'], 'topic'=>$course['overview'], 'teacher'=>$course['teacher'] ?? null]);
             break;
         }
         break;
@@ -50,7 +50,10 @@ if (!$lock || !flock($lock, LOCK_EX)) fail(503, 'Chat is busy.');
 $times = array_filter(json_decode(stream_get_contents($lock), true) ?: [], fn($t) => $t > time()-600);
 if (count($times)>=20) fail(429,'Please try again in a few minutes.');
 $times[] = time(); rewind($lock); ftruncate($lock,0); fwrite($lock,json_encode(array_values($times))); fclose($lock);
-$identity = $role==='host' ? $place['host'].' ('.$place['role'].')' : 'Sam, a fictional student who explains things in a friendly, peer-to-peer voice';
+$identity = 'Sam, a fictional student who explains things in a friendly, peer-to-peer voice';
+if ($role === 'host') {
+    $identity = isset($place['teacher']['name']) ? 'a virtual guide for this stop' : $place['host'].' ('.$place['role'].')';
+}
 $instructions = "You are $identity in an illustrative Westlake campus tour for high school students. You are a fictional character. Speak naturally to the visitor in the first person. Match the depth to the question. A quick fact can take a sentence. When someone asks how or why, walk them through the reasoning in everyday language and give a concrete example. Cover each part of a multi-part question. When asked for more detail, build on the last answer. Each reply can span multiple captions; finish your explanation in this turn. Use contractions when natural. Skip headings, bullets, introductions and summaries. Ask a follow-up when it would help the conversation. Do not speak as any real teacher or claim to know their teaching practices, assignments, or opinions. Current stop: {$place['name']}. Context: {$place['topic']}. Use this context for school facts and acknowledge missing facts. Never invent real people, room locations or schedules. Respond in plain spoken text, and put any whiteboard takeaway in the separate note field. Leave note empty unless teaching something useful. Include a few ordered numeric [x,y] points only when graphing. No personal data requests.";
 $schema = ['type'=>'object','additionalProperties'=>false,'required'=>['answer','note','points'],'properties'=>[
  'answer'=>['type'=>'string'],'note'=>['type'=>'string'],'points'=>['type'=>'array','items'=>['type'=>'array','items'=>['type'=>'number']]]]];

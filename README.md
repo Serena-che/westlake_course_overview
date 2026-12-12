@@ -1,30 +1,57 @@
 # Courses Overview · Westlake High School
 
-A desktop web tour built with React, Vite, React Three Fiber and PHP. The tour starts on Westbank Drive at eye level. The outdoor campus is one walkable scene, with entrances to the school, PAC hallway, PE Gym, Ninth Grade Center, robotics workshop, Eanes Aquatics Center and WACC. Inside the academic corridor, doors lead to sample Algebra I, Biology I and English I classrooms and a representative principal’s office.
+Courses Overview combines a searchable Westlake High School course directory with an interactive 3D campus tour. Browse courses for grades 9–12, visit teaching spaces, take classroom quizzes, talk with fictional guides, and play instruments in the Orchestra Room.
+
+## What you can explore
+
+- **Course directory.** Search 144 listings from the Westlake catalog by name or course code, or filter by subject and grade. The directory covers English, Math, Science, History & Social Studies, and Computer Science. Chinese is also available as a tour lesson. [Westlake course catalog](https://whs.eanesisd.net/coursecatalog)
+- **Classrooms.** Choose **Visit classroom** for a course with a playable quiz or **Preview classroom** to see the course overview in a 3D teaching space. The Computer Science Lab covers AP Computer Science A, AP Computer Science Principles, Computer Science II and III, Computer Science Independent Study, and AP Cybersecurity. Shared rooms update their whiteboard and laptop for the selected course. Featured courses also change the wall posters.
+- **Quizzes.** Open the classroom laptop for a five-question quiz, answer at least four correctly to pass, and review the explanations. Quiz progress lasts for the current page session. Close a failed result to trigger the flying-teacher chase after a three-second head start. Getting caught opens three practice problems in the same subject.
+- **Campus.** Explore Westbank Drive, the Commons atrium and balcony, the PAC, the Ninth Grade Center, Chaparral Stadium, the gyms, the robotics workshop, WACC, the aquatics center, and the tennis courts. Use **Places → Commons balcony** to start on the upper level, or use the stairs inside the Commons.
+- **Music rooms.** The Orchestra Room has ensemble seating and playable violin, viola, cello, double bass, and harp. Click an instrument, then drag the bow or click and sweep across the harp strings. **Esc** puts it back. The Band Room and Choir Room are accessible from the PAC hallway and the **Places** menu.
+- **Guide conversations.** Click a fictional teacher or student to start a conversation. Replies appear as short captions. Teacher replies can update the whiteboard with notes or a graph. Room and course credits list documented Westlake staff. Matching virtual guides display their names overhead, with portrait-based styling where a public reference was identified. The dialogue and chase characters are fictional. [Westlake staff directory](https://whs.eanesisd.net/directory)
 
 ## Run locally
 
-Install Node.js 24 with npm and PHP 8.1 or newer with cURL and mbstring. In the project directory run:
+Install Node.js 24 with npm and PHP 8.1 or newer with the cURL and mbstring extensions. Use a browser with WebGL 2. From the project directory, run:
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:5173 in a WebGL 2 browser. The launcher starts Vite and PHP. Ctrl+C stops both.
+Open [the local tour](http://127.0.0.1:5173/). The dev launcher starts Vite on port 5173 and PHP’s built-in server on port 8000 with `public/` as its document root. Vite forwards `/api` requests to PHP. Press **Ctrl+C** to stop both servers. [Dev launcher](scripts/dev.mjs) · [Vite configuration](vite.config.js)
 
-- Select **Start walking**. Use **WASD** or the arrow keys to move, **Shift** to run, and the mouse to look.
-- Click the open laptop in a teaching space to take its five-question subject quiz. You can also approach it and press **E**. Each answer includes an explanation. Close and reopen a quiz to resume during the same page session, then review missed questions after scoring. Score at least 4 out of 5 to pass. Retakes cycle through the subject’s question bank. Closing a failed result starts a flying-teacher chase that follows you between locations. If caught, correctly answer three extra problems in the same subject to return to exploring.
-- Click or tap a door to enter or a character to talk. The PAC entrance opens into a hallway with the auditorium on the right. The competition gym opens off the academic corridor. The connected interior uses an illustrative metre-scale plan. Each classroom has one bay off the academic wing. You can walk through its doorway, click it, or press **E**. With the mouse captured, aim the center dot at the person and click. You can also press **E** when an interaction appears at a doorway or near a character. Press **V** or select **Third person** in the toolbar to switch camera views. In third person, drag or move the captured mouse to orbit the character. Walking turns the character toward the direction of travel. Characters walk around and pause to talk. Replies appear as short captions with an optional **Next** button. Press **Esc** to release the mouse or **M** to open the destination menu. Click the scene to capture the mouse again. Drag to look also works with the pointer released.
-- Walk from Westbank Drive up to the main entrance, then approach a classroom door. Ask the teacher to graph `y = 2x + 1` and close the conversation to see the updated whiteboard. **Places** and **Courses** provide direct access to tour stops.
+To enable live guide conversations, set `OPENAI_API_KEY` in the PHP process environment or in a local `.env` at the project root. Git ignores `.env`. The PHP endpoint reads the key server-side. The catalog, tour, quizzes, and instruments work without an API key. The default dialogue model is `gpt-4.1-mini`. Set `OPENAI_MODEL=gpt-4.1-nano` to select the smaller supported model.
 
-The PHP endpoint reads `OPENAI_API_KEY` or `openai_api_key` from the project root’s `.env`, or `OPENAI_API_KEY` from the server environment. Dialogue defaults to `gpt-4.1-mini`. Set `OPENAI_MODEL=gpt-4.1-nano` to use the smaller non-reasoning model. Live chat requires available API quota. Conversation history lasts for the current page session.
+| Control | Action |
+| --- | --- |
+| WASD or arrow keys | Move |
+| Mouse or drag | Look around |
+| Click, tap, or E when prompted | Interact with a door, character, laptop, or instrument |
+| Space | Jump or rise in flight mode |
+| Shift | Run or boost in flight mode |
+| F / Q | Toggle flight / descend while flying |
+| V | Switch between first- and third-person views |
+| M | Open Places |
+| Esc | Release the mouse or leave an instrument |
+
+## Build, test, and host
+
+```sh
+npm run build
+node --test scripts/*.test.mjs
+```
+
+Vite builds the frontend into `dist/` and copies the PHP endpoint to `dist/api/chat.php`. To test the build locally, run `php -S 127.0.0.1:8080 -t dist` and open [the built tour](http://127.0.0.1:8080/). The tests check room footprints, doorway alignment, and walking surfaces.
+
+For deployment, upload the **contents of `dist/`** to a directory served by PHP. Set `OPENAI_API_KEY` in the PHP environment. If you use a file, the chat endpoint looks for `.env` one directory above the deployed site directory. Keep it outside the web root. Live chat requires outbound HTTPS, available OpenAI API quota, and a writable PHP temporary directory for rate limiting.
 
 ## References and model fidelity
 
 The [photo index](references/README.md) links the saved photographs to their publishers and describes the visible details. Open the [contact sheet](references/contact-sheet.jpg) to browse the set. The reconstruction includes eight courts at the Chaparral Tennis Complex, five hardwood courts and an indoor turf field at WACC, the PAC auditorium, the natatorium, the robotics workshop, and representative academic spaces.
 
-The connected interior has its own coordinate system. It uses design dimensions for the tour, independent of the exterior campus illustration. Run `node --test scripts/interior-layout.test.mjs` to check room footprints and shared thresholds.
+The connected interior uses a shared coordinate system with representative dimensions for room footprints and doorways. The Commons atrium and the music rehearsal rooms are illustrative reconstructions.
 
 The exterior follows the [annotated campus illustration](references/campus_layout.jpg) and uses the [satellite view](references/satellite%20view.png) for the shapes of paved areas and the pattern of tree cover. Parking stripes, vehicles and landscaping are representative.
 
@@ -38,8 +65,6 @@ The map and stadium photograph supplied with the project establish the campus’
 | Athletics and outbuildings | [Westlake Nation facilities](https://www.westlakenation.com/info/facilities), [Dunaway project overview](https://dunaway.com/project/westlake-high-school-extracurricular-facilities/), [district aquatics opening](https://resources.finalsite.net/images/v1648142435/eanesisdnet/qyzmtje85l2b1fndf7tw/AquaticsCenterGrandOpening.pdf#page=1) | Competition Gym, PE Gym, WACC, aquatic center, baseball and softball diamonds, tennis complex, practice fields and robotics building. The WACC courts and turf, glazed pool hall, competition gym, tennis courts and robotics workshop use published facility photographs. The PE gym and smaller outbuildings remain approximate. |
 | Academic buildings | [Guerra Engineering’s Ninth Grade Center project](https://guerra.com/guerraprojects/westlake-high-school-9th-grade-center-austin-texas/), [Westlake course catalog](https://whs.eanesisd.net/coursecatalog) | Walkable three-story Ninth Grade Center with a library and black box theater. District renovation photos inform the dining commons and design lab. The corridor, individual classrooms and office are representative interiors. Guide characters are fictional. |
 
-## PHP hosting
+## Audio credits
 
-Run `npm run build` locally and upload the **contents of dist/** to a directory served by PHP. Keep the API key outside the web root. PHP needs outbound HTTPS and a writable temporary directory for rate limiting. To preview the deployment locally, run `php -S 127.0.0.1:8080 -t dist` and open http://127.0.0.1:8080.
-
-The orchestra room uses local excerpts from the [Versilian Studios Chamber Orchestra 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), distributed under [CC0](https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE).
+The Orchestra Room uses local excerpts from the Versilian Studios Chamber Orchestra 2 Community Edition. [Sample library](https://github.com/sgossner/VSCO-2-CE) · [CC0 license](https://github.com/sgossner/VSCO-2-CE/blob/master/LICENSE)

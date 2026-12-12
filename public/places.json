@@ -7,7 +7,8 @@
     "role": "Virtual workshop guide",
     "intro": "Explore a workshop with a tabletop drive base.",
     "lesson": "How a robot steers",
-    "topic": "Introduce drive bases, motors, sensors and teamwork. The tour workshop draws on district project photographs."
+    "topic": "Introduce drive bases, motors, sensors and teamwork. The tour workshop draws on district project photographs.",
+    "teacher": {"name": "Norman Morgan", "title": "Westlake Robotics and Engineering teacher", "source": "https://whs.eanesisd.net/directory"}
   },
   {
     "id": "commons",
@@ -29,10 +30,7 @@
     "lesson": "Slope and intercept",
     "topic": "Algebra I (MA224) earns one credit. Students work with equations, functions, factoring and graphs. Teach slope with a worked example.",
     "source": "https://whs.eanesisd.net/coursecatalog/courses/math",
-    "teacher": {
-      "name": "Kennie Petersen",
-      "source": "https://sites.google.com/eanesisd.net/whskpetersen/algebra-1"
-    },
+    "teacher": {"name": "Kennie Petersen", "title": "Algebra I syllabus author", "source": "https://sites.google.com/eanesisd.net/whskpetersen/algebra-1"},
     "course": "Algebra I"
   },
   {
@@ -45,7 +43,8 @@
     "intro": "Factor quadratics, interpret growth rates and explore complex numbers.",
     "lesson": "Quadratics and exponential growth",
     "topic": "Factor quadratics, interpret growth rates and explore complex numbers.",
-    "source": "https://whs.eanesisd.net/coursecatalog/courses/math"
+    "source": "https://whs.eanesisd.net/coursecatalog/courses/math",
+    "teacher": {"name": "Lexi Cunningham", "title": "Westlake Algebra II teacher", "source": "https://whs.eanesisd.net/directory"}
   },
   {
     "id": "geometry",
@@ -57,7 +56,8 @@
     "intro": "Use angle relationships, transformations and scale factors to solve geometric problems.",
     "lesson": "Similarity and measurement",
     "topic": "Use angle relationships, transformations and scale factors to solve geometric problems.",
-    "source": "https://whs.eanesisd.net/coursecatalog/courses/math"
+    "source": "https://whs.eanesisd.net/coursecatalog/courses/math",
+    "teacher": {"name": "Ainsley Pylant", "title": "Westlake Geometry teacher", "source": "https://whs.eanesisd.net/directory"}
   },
   {
     "id": "precalculus",
@@ -69,7 +69,8 @@
     "intro": "Connect radians and the unit circle to periodic functions, vectors and composition.",
     "lesson": "The unit circle and functions",
     "topic": "Connect radians and the unit circle to periodic functions, vectors and composition.",
-    "source": "https://whs.eanesisd.net/coursecatalog/courses/math"
+    "source": "https://whs.eanesisd.net/coursecatalog/courses/math",
+    "teacher": {"name": "Kathy Brumme", "title": "Westlake Precalculus teacher", "source": "https://whs.eanesisd.net/directory"}
   },
   {
     "id": "science",
@@ -81,10 +82,7 @@
     "lesson": "Inside a plant cell",
     "topic": "Biology I (SC310) is a one-credit grade 9 course covering cells, genetics, evolution, systems and ecology. Teach cell structure.",
     "source": "https://whs.eanesisd.net/coursecatalog/courses/science/science-courses",
-    "teacher": {
-      "name": "Brittany Rosch",
-      "source": "https://www.eanesisd.net/post/~board/eanespiration/post/whs-eanespiration-winners-2026-1774372387852"
-    },
+    "teacher": {"name": "Brittany Rosch", "title": "Westlake Biology teacher", "source": "https://whs.eanesisd.net/directory"},
     "course": "Biology I"
   },
   {
@@ -97,10 +95,7 @@
     "lesson": "Reading for inference",
     "topic": "English I explores reading and writing. Use original short passages to teach close reading and use of evidence.",
     "source": "https://whs.eanesisd.net/coursecatalog/courses/la/courses",
-    "teacher": {
-      "name": "Cindy Bogard",
-      "source": "https://sites.google.com/eanesisd.net/whscbogard"
-    },
+    "teacher": {"name": "Kathleen Murphy", "title": "Westlake English I teacher", "source": "https://whs.eanesisd.net/directory"},
     "course": "English I"
   },
   {
@@ -113,7 +108,8 @@
     "intro": "Explore how migration, culture and land use shape places.",
     "lesson": "Reading patterns on a map",
     "topic": "Teach population density, migration, cultural diffusion, urbanization and land use with short examples and map comparisons.",
-    "source": "https://whs.eanesisd.net/coursecatalog"
+    "source": "https://whs.eanesisd.net/coursecatalog",
+    "teacher": {"name": "Ian Fullmer", "title": "Westlake AP Human Geography teacher", "source": "https://sites.google.com/eanesisd.net/fullmer/ap-human-geography"}
   },
   {
     "id": "chinese",
@@ -125,7 +121,8 @@
     "intro": "Meet a classmate in Mandarin. Read simplified characters with pinyin, introduce yourself and ask everyday questions.",
     "lesson": "Meeting a classmate",
     "topic": "Teach beginner Mandarin with simplified characters, tone-marked pinyin and English meanings. Practice greetings, names, numbers, time and simple questions.",
-    "source": "https://whs.eanesisd.net/coursecatalog"
+    "source": "https://whs.eanesisd.net/coursecatalog",
+    "teacher": {"name": "Tingting Li", "title": "Westlake Chinese teacher", "source": "https://whs.eanesisd.net/directory"}
   },
   {
     "id": "gym",
@@ -135,7 +132,8 @@
     "role": "PE teacher",
     "intro": "Visit the hardwood court and talk through the basics of team play.",
     "lesson": "Court spacing",
-    "topic": "Teach basketball spacing, passing and teamwork."
+    "topic": "Teach basketball spacing, passing and teamwork.",
+    "teacher": {"name": "Brian Vasek", "title": "Westlake PE teacher", "source": "https://whs.eanesisd.net/directory"}
   },
   {
     "id": "stadium",
@@ -145,7 +143,8 @@
     "role": "Student athlete",
     "intro": "Step onto the turf and explore the field from the sidelines.",
     "lesson": "Reading the field",
-    "topic": "Explain the football field, downs and scoring. Westlake athletics lists Ebbie Neptune Field and seating for approximately 10,000 spectators across the home and visiting stands."
+    "topic": "Explain the football field, downs and scoring. Westlake athletics lists Ebbie Neptune Field and seating for approximately 10,000 spectators across the home and visiting stands.",
+    "teacher": {"name": "Callan Nokes", "title": "Westlake Athletic Director", "source": "https://whs.eanesisd.net/directory"}
   },
   {
     "id": "office",
@@ -155,7 +154,8 @@
     "role": "Principal guide",
     "intro": "Drop into the welcome office for a conversation about school life.",
     "lesson": "Choosing your courses",
-    "topic": "Help visitors explore interests and refer official scheduling questions to the school catalog."
+    "topic": "Help visitors explore interests and refer official scheduling questions to the school catalog.",
+    "teacher": {"name": "Steve Ramsey", "title": "Westlake principal", "source": "https://whs.eanesisd.net/directory"}
   },
   {
     "id": "corridor",
@@ -175,7 +175,8 @@
     "role": "Theatre guide",
     "intro": "Orchestra and parterre seating",
     "lesson": "Orchestra and parterre seating",
-    "topic": "The Westlake Community Performing Arts Center has about 1,086 seats: orchestra 670, left parterre 210, right parterre 206. The two parterres can turn away from the main stage to serve as separate venues. Explain theatre production and acoustics."
+    "topic": "The Westlake Community Performing Arts Center has about 1,086 seats: orchestra 670, left parterre 210, right parterre 206. The two parterres can turn away from the main stage to serve as separate venues. Explain theatre production and acoustics.",
+    "teacher": {"name": "Meredith Yanchak", "title": "Westlake Theatre and Production teacher", "source": "https://whs.eanesisd.net/directory"}
   },
   {
     "id": "aquatics",
@@ -185,7 +186,8 @@
     "role": "Aquatics guide",
     "intro": "Competitive swimming",
     "lesson": "Competitive swimming",
-    "topic": "Explain swim meets, lanes, and reading a pace clock. The Eanes Aquatics Center is an indoor school and community swimming facility."
+    "topic": "Explain swim meets, lanes, and reading a pace clock. The Eanes Aquatics Center is an indoor school and community swimming facility.",
+    "teacher": {"name": "Haley Gaddis", "title": "Director of Aquatics", "source": "https://whs.eanesisd.net/directory"}
   },
   {
     "id": "wacc",
@@ -195,7 +197,8 @@
     "role": "Athletics guide",
     "intro": "Indoor team sports",
     "lesson": "Indoor team sports",
-    "topic": "Explain court sports and how multi-use practice facilities are set up."
+    "topic": "Explain court sports and how multi-use practice facilities are set up.",
+    "teacher": {"name": "Callan Nokes", "title": "Westlake Athletic Director", "source": "https://whs.eanesisd.net/directory"}
   },
   {
     "id": "ninth",
@@ -215,7 +218,8 @@
     "role": "PE teacher",
     "intro": "Movement and fitness",
     "lesson": "Movement and fitness",
-    "topic": "Explain team movement, warm-ups, and fundamentals of fitness."
+    "topic": "Explain team movement, warm-ups, and fundamentals of fitness.",
+    "teacher": {"name": "Brian Vasek", "title": "Westlake PE teacher", "source": "https://whs.eanesisd.net/directory"}
   },
   {
     "id": "tennis",
@@ -226,11 +230,7 @@
     "intro": "Walk the courts beside the softball field.",
     "lesson": "singles, doubles and scoring",
     "topic": "Teach tennis scoring, the singles and doubles lines, and serving. Westlake Nation lists Jeff Savage as Head Tennis coach. Do not speak on his behalf or invent practice schedules.",
-    "teacher": {
-      "name": "Jeff Savage",
-      "title": "Westlake head tennis coach",
-      "source": "https://www.westlakenation.com/teams/tennis"
-    }
+    "teacher": {"name": "Jeff Savage", "title": "Westlake head tennis coach", "source": "https://whs.eanesisd.net/directory"}
   },
   {
     "id": "orchestra",
@@ -240,7 +240,8 @@
     "role": "Virtual rehearsal guide",
     "intro": "Try the instruments in the rehearsal room.",
     "lesson": "Orchestral timbre",
-    "topic": "Compare how bows set violin, viola, cello and double bass strings in motion with the plucked strings of a harp."
+    "topic": "Compare how bows set violin, viola, cello and double bass strings in motion with the plucked strings of a harp.",
+    "teacher": {"name": "Josue Martinez", "title": "Westlake Orchestra Director", "source": "https://www.whsorchestra.org/directors"}
   },
   {
     "id": "band",
@@ -250,7 +251,8 @@
     "role": "Virtual rehearsal guide",
     "intro": "Walk through the wind ensemble rehearsal setup.",
     "lesson": "Ensemble rehearsal",
-    "topic": "Explore concert band rehearsals and section roles."
+    "topic": "Explore concert band rehearsals and section roles.",
+    "teacher": {"name": "Thomas Turpin", "title": "Westlake Director of Bands", "source": "https://www.westlakeband.org/about"}
   },
   {
     "id": "choir",
@@ -260,12 +262,13 @@
     "role": "Virtual rehearsal guide",
     "intro": "See the choral risers and rehearsal piano.",
     "lesson": "Choral rehearsal",
-    "topic": "Explore vocal blend, diction and ensemble rehearsal."
+    "topic": "Explore vocal blend, diction and ensemble rehearsal.",
+    "teacher": {"name": "Brandon Baker", "title": "Westlake Head Choir Director", "source": "https://www.westlakechoir.com/contact-3"}
   },
-  {"id": "csLab", "name": "Computer Science Lab", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Explore programming and computer science at the lab computers.", "lesson": "Programming lab", "topic": "Teach computer science using short original examples."},
-  {"id": "apcsp", "name": "AP Computer Science Principles", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Algorithms, data, abstraction and the impact of computing.", "lesson": "AP Computer Science Principles", "topic": "Algorithms, data, abstraction and the impact of computing.", "course": "AP Computer Science Principles"},
-  {"id": "apcsa", "name": "AP Computer Science A", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Write and trace Java programs with loops, classes, arrays and lists.", "lesson": "AP Computer Science A", "topic": "Write and trace Java programs with loops, classes, arrays and lists.", "course": "AP Computer Science A"},
-  {"id": "cs2", "name": "Computer Science II", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Use linked lists, stacks, queues, maps and trees in larger programming projects.", "lesson": "Computer Science II", "topic": "Use linked lists, stacks, queues, maps and trees in larger programming projects.", "course": "Computer Science II"},
+  {"id": "csLab", "name": "Computer Science Lab", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Explore programming and computer science at the lab computers.", "lesson": "Programming lab", "topic": "Teach computer science using short original examples.", "teacher": {"name": "Isiana Rendon", "title": "Westlake Computer Science teacher", "source": "https://whs.eanesisd.net/directory"}},
+  {"id": "apcsp", "name": "AP Computer Science Principles", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Algorithms, data, abstraction and the impact of computing.", "lesson": "AP Computer Science Principles", "topic": "Algorithms, data, abstraction and the impact of computing.", "course": "AP Computer Science Principles", "teacher": {"name": "Lynn Rosier", "title": "Westlake AP Computer Science Principles course page", "source": "https://sites.google.com/eanesisd.net/lrosier/ap-cs-principles"}},
+  {"id": "apcsa", "name": "AP Computer Science A", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Write and trace Java programs with loops, classes, arrays and lists.", "lesson": "AP Computer Science A", "topic": "Write and trace Java programs with loops, classes, arrays and lists.", "course": "AP Computer Science A", "teacher": {"name": "Isiana Rendon", "title": "Westlake AP Computer Science A teacher", "source": "https://sites.google.com/eanesisd.net/rendon/ap-cs-a"}},
+  {"id": "cs2", "name": "Computer Science II", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Use linked lists, stacks, queues, maps and trees in larger programming projects.", "lesson": "Computer Science II", "topic": "Use linked lists, stacks, queues, maps and trees in larger programming projects.", "course": "Computer Science II", "teacher": {"name": "Lynn Rosier", "title": "Westlake Computer Science II teacher", "source": "https://sites.google.com/eanesisd.net/lrosier/cs-2-advanced"}},
   {"id": "cs3", "name": "Computer Science III", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Develop larger software projects that may include databases, graphics or apps.", "lesson": "Computer Science III", "topic": "Develop larger software projects that may include databases, graphics or apps.", "course": "Computer Science III"},
   {"id": "csStudy", "name": "Computer Science Independent Study", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Plan, build and test a substantial independent programming project.", "lesson": "Computer Science Independent Study", "topic": "Plan, build and test a substantial independent programming project.", "course": "Computer Science Independent Study"},
   {"id": "apCyber", "name": "AP Cybersecurity", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Explore defensive security, digital integrity, privacy and risk assessment.", "lesson": "AP Cybersecurity", "topic": "Explore defensive security, digital integrity, privacy and risk assessment.", "course": "AP Cybersecurity"}

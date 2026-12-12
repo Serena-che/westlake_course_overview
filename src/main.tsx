@@ -4,12 +4,13 @@ import {createRoot} from 'react-dom/client';
 import {ArrowRight,BookOpen,Camera,Compass,ExternalLink,Footprints,Info,LocateFixed,Mouse,Plane,X} from 'lucide-react';
 import places from '../public/places.json';
 import Scene,{quickVisit} from './Scene';
-import type {Action,Board,Jump} from './Scene';
+import type {Action,Board,Chaser,Jump} from './Scene';
 import {landmarks} from './campus';
 import {Conversation} from './Conversation';
 import type {Speaker,Turn} from './Conversation';
 import {tunings} from './InstrumentPlayer';
 import type {Instrument} from './orchestra';
+import {StaffCredit} from './StaffCredit';
 import {Practice} from './Practice';
 import {CourseDirectory,catalogRooms,type CatalogCourse} from './CourseDirectory';
 import {Quiz} from './Quiz';
@@ -66,7 +67,7 @@ function App(){
  const [panel,setPanel]=useState<'places'|'courses'|'about'>('places');
  const directory=useRef<HTMLDialogElement>(null);
  const world=useRef<HTMLDivElement>(null);
- const [chase,setChase]=useState<{subject:Subject;teacher:string}|null>(null);
+ const [chase,setChase]=useState<{subject:Subject;teacher:Chaser}|null>(null);
  const [instrument,setInstrument]=useState<Instrument|null>(null);
  const [bowString,setBowString]=useState(1);
  const [instrumentError,setInstrumentError]=useState('');
@@ -76,12 +77,13 @@ function App(){
  const [preview,setPreview]=useState<CatalogCourse|null>(null);
  const [directorySelection,setDirectorySelection]=useState<CatalogCourse>();
  const [quiz,setQuiz]=useState<Subject|null>(null);
- const [npc,setNpc]=useState<Speaker|null>(null);
+ const [npc,setNpc]=useState<(Speaker&{name:string})|null>(null);
  const [logs,setLogs]=useState<Record<string,Turn[]>>({});
  const [boards,setBoards]=useState<Record<string,Board>>({});
  const room=location.room??'';
  const boardId=preview?.code??(isCourseClassroom(room)?courses[room]:room);
  const board=useMemo(()=>boards[boardId]??{note:preview?.overview??initialNotes[boardId]??'',points:boardId==='math'?mathPoints:[]},[boards,boardId,preview]);
+ const staff=preview?preview.teacher:places.find(place=>place.id===boardId)?.teacher;
  const person=places.find(p=>p.id===(npc?.id===preview?.code?room:npc?.id));
  const key=npc?npc.id+'/'+npc.role:null;
  const release=()=>{if(document.pointerLockElement)document.exitPointerLock();};
@@ -117,8 +119,8 @@ function App(){
  function openPanel(next:typeof panel,course?:CatalogCourse){
   release();setDirectorySelection(course);setPanel(next);directory.current?.showModal();
  }
- function talk(id:string,role:Speaker['role']){
-  release();setNpc({id:preview?.code??(isCourseClassroom(id)?courses[id]:id),role});
+ function talk(id:string,role:Speaker['role'],name:string){
+  release();setNpc({id:preview?.code??(isCourseClassroom(id)?courses[id]:id),role,name});
  }
  function enterTour(){
   setStarted(true);
@@ -130,6 +132,10 @@ function App(){
   setLogs(old=>({...old,[key]:[...(old[key]??[]),{role:'user',content:question},{role:'assistant',content:answer}]}));
   if(npc.role==='host'&&(update.note||update.points?.length))setBoards(old=>({...old,[npc.id]:update}));
  }
+ function startChase(subject:Subject,guideId:string,name?:string){
+  const guide=places.find(place=>place.id===guideId);
+  setChase({subject,teacher:{guideId,name:name??guide?.host??'Your teacher'}});
+ }
  function touchMove(e:React.PointerEvent<HTMLButtonElement>,code:string,pressed:boolean){
   if(pressed)e.currentTarget.setPointerCapture(e.pointerId);
   window.dispatchEvent(new KeyboardEvent(pressed?'keydown':'keyup',{code}));
@@ -137,7 +143,7 @@ function App(){
  return (
   <main className="experience">
    <div ref={world} className="world" aria-label={thirdPerson?'Third-person campus tour':'First-person campus tour'}>
-    <SceneBoundary><Scene {...location} started={started} flying={flying} thirdPerson={thirdPerson} speaker={npc?(npc.id===preview?.code?room:sharedRoom(npc.id)??npc.id)+'/'+npc.role:null} board={board} course={boardId} coursePreview={preview?.title} lesson={preview?.title??places.find(p=>p.id===boardId)?.lesson} onRoom={jump} heldInstrument={instrument} bowString={bowString} onInstrumentAudioError={setInstrumentError} onInstrument={name=>{if(chase)return;release();setBowString(1);setInstrumentError('');setInstrument(name);}} chaser={chase?.teacher??null} onCatch={()=>{if(chase){release();setPractice(chase.subject);setChase(null);}}} onQuiz={subject=>{if(!chase){if(preview){openPanel('courses',preview);return;}release();setQuiz(isCourseClassroom(room)?courses[room]:subject);}}} onTalk={talk} onAction={setAction} onPlace={setZone} onLock={active=>{setLocked(active);if(active)setStarted(true)}}/></SceneBoundary>
+    <SceneBoundary><Scene {...location} started={started} flying={flying} thirdPerson={thirdPerson} speaker={npc?(npc.id===preview?.code?room:sharedRoom(npc.id)??npc.id)+'/'+npc.role:null} board={board} course={boardId} staffName={staff?.name} coursePreview={preview?.title} lesson={preview?.title??places.find(p=>p.id===boardId)?.lesson} onRoom={jump} heldInstrument={instrument} bowString={bowString} onInstrumentAudioError={setInstrumentError} onInstrument={name=>{if(chase)return;release();setBowString(1);setInstrumentError('');setInstrument(name);}} chaser={chase?.teacher??null} onCatch={()=>{if(chase){release();setPractice(chase.subject);setChase(null);}}} onQuiz={subject=>{if(!chase){if(preview){openPanel('courses',preview);return;}release();setQuiz(isCourseClassroom(room)?courses[room]:subject);}}} onTalk={talk} onAction={setAction} onPlace={setZone} onLock={active=>{setLocked(active);if(active)setStarted(true)}}/></SceneBoundary>
    </div>
    <header className="toolbar">
     <div className="brand"><span className="crest">W</span><div><strong>Courses Overview</strong><span>Westlake High School</span></div></div>
@@ -157,7 +163,7 @@ function App(){
    </section>}
    {started&&!npc&&!instrument&&<span aria-hidden="true" className="reticle"/>}
    {started&&!npc&&!instrument&&action&&<button className="interaction" onClick={action.run}><kbd>E</kbd> {action.label}</button>}
-   {started&&!npc&&!instrument&&<div className="zone"><LocateFixed size={19}/><div><small>{location.room?'INDOORS':'ON CAMPUS'}</small><strong>{zone}</strong></div></div>}
+   {started&&!npc&&!instrument&&<div className="zone"><LocateFixed size={19}/><div><small>{location.room?'INDOORS':'ON CAMPUS'}</small><strong>{zone}</strong>{staff&&<StaffCredit credit={staff}/>}</div></div>}
    {started&&!npc&&!instrument&&<div className="controls">
     <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
     <span><Mouse size={16}/> {locked?'Look':'Click to look'}</span>
@@ -179,11 +185,12 @@ function App(){
     </>}
     {panel==='courses'&&<CourseDirectory key={directorySelection?.code??'all'} selected={directorySelection} onVisit={visitCourse} onChinese={()=>visit('chinese')}/>}
     {panel==='about'&&<>
-     <p>The annotated campus map and satellite view inform the entrance frontages, street curves, parking areas and tree cover. Public photographs inform the PAC auditorium, stadium and other venues. Guerra Engineering documents a three-story Ninth Grade Center with a library and black box theater. Hallway layouts, furnishings and gardens are artistic reconstructions. The course guide credits teachers listed by Westlake. The tour characters are fictional and their dialogue is generated.</p>
-     <ul className="sources">{sources.map(([title,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{title} <ExternalLink size={13}/></a></li>)}</ul>
+     <p>The annotated campus map and satellite view inform the entrance frontages, street curves, parking areas and tree cover. Public photographs inform the PAC auditorium, stadium and other venues. Guerra Engineering documents a three-story Ninth Grade Center with a library and black box theater. Hallway layouts, furnishings and gardens are artistic reconstructions. Classrooms and course listings credit Westlake staff using the school directory and published course pages. Staff names appear above matching virtual guides. Some guide models use public portraits as reference. Dialogue and flying chases use fictional characters.</p>
+     <p><a href="https://whs.eanesisd.net/directory" target="_blank" rel="noreferrer">Westlake staff directory <ExternalLink size={14}/></a></p>
+   <ul className="sources">{sources.map(([title,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{title} <ExternalLink size={13}/></a></li>)}</ul>
     </>}
    </dialog>
-   {chase&&<div className="chase-alert" role="status">{chase.teacher} is furious and flying after you!</div>}
+   {chase&&<div className="chase-alert" role="status">The virtual guide, {chase.teacher.name}, is flying after you!</div>}
    {instrument&&<section className="instrument-hud" aria-label={instrument+' controls'}>
     <span>{instrument==='Harp'?'Click or sweep across the strings':'Drag the bow to play'}</span>
     {instrument!=='Harp'&&<div className="bow-strings" aria-label="Open strings" role="group">
@@ -193,8 +200,8 @@ function App(){
     {instrumentError&&<span role="status">{instrumentError}</span>}
    </section>}
    {practice&&<Practice subject={practice} onDone={()=>setPractice(null)}/>}
-   <Quiz subject={quiz} onCourse={course=>{selectCourse(course);setQuiz(course);}} onFail={subject=>setChase({subject,teacher:places.find(p=>p.id===room)?.host??'Your teacher'})} onClose={()=>setQuiz(null)}/>
-   {npc&&person&&key&&<Conversation key={key} speaker={npc} name={npc.role==='host'?person.host:'Sam'}
+   <Quiz subject={quiz} onCourse={course=>{selectCourse(course);setQuiz(course);}} onFail={subject=>startChase(subject,room,staff?.name)} onClose={()=>setQuiz(null)}/>
+   {npc&&person&&key&&<Conversation key={key} speaker={npc} name={npc.name}
     lesson={preview?.title??person.lesson} history={logs[key]??[]} onReply={remember} onClose={()=>setNpc(null)}/>}
   </main>
  );

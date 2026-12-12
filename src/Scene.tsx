@@ -20,6 +20,7 @@ import {commonsInterior,commonsBlocked,commonsElevation,commonsBalconyHeight} fr
 import {tourOffice} from './office';
 import {classroomSize,deskColumns,deskRows,footprints,lobbyHalfLength,roomFrame,sharesBuilding} from './interiorLayout';
 import {playerPosition,poseInstrumentPlayer} from './playingPose';
+import {guideAppearance} from './staffAppearance';
 import {PlayedInstrument} from './PlayedInstrument';
 import {isRehearsalRoom,rehearsalBlocked,rehearsalRoom} from './rehearsalRooms';
 import {orchestraBlocked,orchestraRoom,instruments,type Instrument} from './orchestra';
@@ -31,9 +32,10 @@ import type {Point} from './campus';
 export type Board={note:string;points:number[][]};
 export type {Position,Jump} from './tourDoors';
 export type Action={id:string;at:Point;label:string;run:()=>void};
+export type Chaser={name:string;guideId:string};
 type Props={
- room:string|null;position:Position;serial:number;board:Board;course:string;coursePreview?:string;lesson?:string; started:boolean;thirdPerson:boolean;flying:boolean;speaker:string|null;
- heldInstrument:Instrument|null;bowString:number;onInstrumentAudioError:(message:string)=>void;onInstrument:(name:Instrument)=>void;chaser:string|null;onCatch:()=>void;onQuiz:(subject:Subject)=>void;onRoom:(jump:Jump)=>void; onTalk:(id:string,role:'host'|'student')=>void;
+ room:string|null;position:Position;serial:number;board:Board;course:string;staffName?:string;coursePreview?:string;lesson?:string; started:boolean;thirdPerson:boolean;flying:boolean;speaker:string|null;
+ heldInstrument:Instrument|null;bowString:number;onInstrumentAudioError:(message:string)=>void;onInstrument:(name:Instrument)=>void;chaser:Chaser|null;onCatch:()=>void;onQuiz:(subject:Subject)=>void;onRoom:(jump:Jump)=>void; onTalk:(id:string,role:'host'|'student',name:string)=>void;
  onAction:(action:Action|null)=>void;onPlace:(name:string)=>void;onLock:(active:boolean)=>void;
 };
 const roomsWithDesks=['math','science','english','office','csLab'];
@@ -66,7 +68,11 @@ function guides(room:string|null){
   {name:'Adrian',at:[3.49,.92]},
   {name:'Parker',at:[3.85,-3.08]},
  ].map(({name,at})=>({id:'commons-'+name,role:'student' as const,at:at as Point,ambient:name}));
- if(isRehearsalRoom(room)||room==='orchestra'||room==='pacLobby')return [];
+ if(room==='pacLobby')return [];
+ if(isRehearsalRoom(room)||room==='orchestra'){
+  const at:Point=room==='band'?[-1.75,-3.38]:room==='choir'?[1.27,1.15]:[-1.7,.55];
+  return [{id:room,at,role:'host' as const}];
+ }
  if(room==='office')return [{id:room,at:[-1.6,-1.8] as Point,role:'host' as const},{id:room,at:[2.3,1.4] as Point,role:'student' as const}];
  if(room==='robotics')return [{id:room,at:[-1,.2] as Point,role:'host' as const}];
  if(isHall(room))return [{id:room,at:[-1.8,-6] as Point,role:'host' as const},{id:room,at:[2.4,.4] as Point,role:'student' as const}];
@@ -181,10 +187,12 @@ function chooseDestination(walker:Walker,room:string|null,random:()=>number):Poi
  }
  return [x,z];
 }
-function Guide({walker,room,name,started,speaking,eye,surface}:{surface:ReturnType<typeof walkingSurface>;eye:T.Vector3;walker:Walker;room:string|null;name:string;started:boolean;speaking:boolean}){
+function Guide({walker,room,name,staffName,appearanceKey,started,speaking,eye,surface}:{surface:ReturnType<typeof walkingSurface>;eye:T.Vector3;walker:Walker;room:string|null;name:string;staffName?:string;appearanceKey?:string;started:boolean;speaking:boolean}){
  const student=walker.role==='student';
- const tag=useMemo(()=>lettering(name),[name]);
- const {model,height,stride}=useMemo(()=>character(name,student),[name,student]);
+ const tag=useMemo(()=>lettering(staffName??name,staffName?'WESTLAKE STAFF · VIRTUAL GUIDE':''),[name,staffName]);
+ const identity=staffName??appearanceKey;
+ const appearance=useMemo(()=>identity?guideAppearance(identity):undefined,[identity]);
+ const {model,height,stride}=useMemo(()=>character(name,student,false,appearance),[name,student,appearance]);
  const root=useRef<T.Group>(null),figure=useRef<T.Group>(null),label=useRef<T.Sprite>(null);
  const motion=useMemo(()=>{
   let seed=Array.from(walker.id+name).reduce((n,c)=>(n*31+c.charCodeAt(0))%2147483647,13);
@@ -198,7 +206,7 @@ function Guide({walker,room,name,started,speaking,eye,surface}:{surface:ReturnTy
  useFrame(({invalidate,clock},delta)=>{
   if(!root.current||!figure.current)return;
   const at=walker.at,dx=eye.x-at[0],dz=eye.z-at[1],distance=Math.hypot(dx,dz);
-  if(label.current)label.current.visible=distance>2.65&&distance<37&&!speaking;
+  if(label.current)label.current.visible=distance>(staffName?.8:2.65)&&distance<37&&!speaking;
   const dt=Math.min(delta,.1);
   const stop=speaking||(distance<2.45&&Math.abs(eye.y-root.current.position.y-1.68)<1.4);
   let heading=stop?Math.atan2(dx,dz):figure.current.rotation.y;
@@ -233,18 +241,19 @@ function Guide({walker,room,name,started,speaking,eye,surface}:{surface:ReturnTy
   if(started&&distance<65)invalidate();
  },-1);
  return <group ref={root} name={'walker-'+walker.id+'-'+walker.role} userData={{walker}}>
-  {!walker.ambient&&<sprite ref={label} position={[0,height+.095,0]} scale={[1.22,.265,1]}><spriteMaterial map={tag} fog/></sprite>}
+  {!walker.ambient&&<sprite ref={label} name={staffName??name} position={[0,height+.125,0]} scale={staffName?[1.78,.39,1]:[1.22,.265,1]}><spriteMaterial map={tag} fog/></sprite>}
   <group ref={figure}><primitive object={model}/></group>
  </group>;
 }
 
 const headStartSeconds=3;
 
-function FlyingTeacher({name,eye,air,yaw,onCatch}:{name:string;eye:T.Vector3;air:{current:{height:number}};yaw:{current:number};onCatch:()=>void}){
+function FlyingTeacher({chaser,eye,air,yaw,onCatch}:{chaser:Chaser;eye:T.Vector3;air:{current:{height:number}};yaw:{current:number};onCatch:()=>void}){
  const root=useRef<T.Group>(null),elapsed=useRef(0),caught=useRef(false),initialized=useRef(false);
- const actor=useMemo(()=>character(name,false),[name]);
+ const avatarName=places.find(place=>place.id===chaser.guideId)?.host??'Your teacher';
+ const actor=useMemo(()=>character(avatarName,false),[avatarName]);
  const head=useMemo(()=>actor.model.getObjectByName('Head')!,[actor]);
- const expression=useMemo(()=>lettering('!  '+name.toUpperCase()+'  !','BACK TO PRACTICE'),[name]);
+ const expression=useMemo(()=>lettering(chaser.name,'VIRTUAL GUIDE · BACK TO PRACTICE'),[chaser.name]);
  const goal=useMemo(()=>new T.Vector3(),[]);
  useEffect(()=>()=>{expression.dispose();actor.model.traverse(node=>{if(node instanceof T.Mesh){node.geometry.dispose();node.material.dispose();}});},[actor,expression]);
  useFrame(({invalidate},delta)=>{
@@ -264,14 +273,14 @@ function FlyingTeacher({name,eye,air,yaw,onCatch}:{name:string;eye:T.Vector3;air
   const gap=obj.position.distanceTo(goal);
   if(t<headStartSeconds)obj.position.y=T.MathUtils.damp(obj.position.y,goal.y,3,dt);
   else if(gap<.85){caught.current=true;onCatch();return;}
-  else obj.position.lerp(goal,Math.min(1,(6.4+Math.min(2.2,(t-headStartSeconds)*.35))*dt/gap));
+  else obj.position.lerp(goal,Math.min(1,(5.7+Math.min(2,(t-headStartSeconds)*.32))*.8835*dt/gap));
   obj.rotation.y=Math.atan2(eye.x-obj.position.x,eye.z-obj.position.z);
   actor.stride(t*4,.16,0,t,1);
   actor.model.rotation.x=.18;
  });
  return <group ref={root} name="flying-teacher"><primitive object={actor.model}/>
   <TeacherFire head={head}/>
-  <sprite position={[0,actor.height+.26,0]} scale={[1.7,.38,1]}><spriteMaterial map={expression} color="#ffb3a6"/></sprite>
+  <sprite name={chaser.name} position={[0,actor.height+.26,0]} scale={[1.7,.38,1]}><spriteMaterial map={expression} color="#ffb3a6"/></sprite>
  </group>;
 }
 
@@ -355,7 +364,7 @@ function World(p:Props){
   camera.quaternion.setFromEuler(facing.set(tilt,angle,0));keys.current.clear();current.current=null;invalidate();
  },[camera,eye,invalidate,p.serial,p.position,p.room]);
 
- const people=useMemo<Walker[]>(()=>guides(p.room).filter(g=>!p.chaser||g.role!=='host'||places.find(v=>v.id===g.id)?.host!==p.chaser).map(g=>({...g,home:g.at,at:[...g.at]})),[p.room,p.chaser]);
+ const people=useMemo<Walker[]>(()=>guides(p.room).filter(g=>!p.chaser||g.role!=='host'||g.id!==p.chaser.guideId).map(g=>({...g,home:g.at,at:[...g.at]})),[p.room,p.chaser]);
  useEffect(()=>{
   const partner=people.find(g=>g.id+'/'+g.role===p.speaker);
   if(!partner)return;
@@ -384,16 +393,24 @@ function World(p:Props){
  }
  const crossing=useRef(cross);
  useLayoutEffect(()=>{crossing.current=cross;});
+ function guideStaffName(guide:Walker){
+  if(guide.role!=='host')return;
+  if(guide.id===p.room)return p.staffName;
+  if(guide.id==='tennis')return places.find(place=>place.id===guide.id)?.teacher?.name;
+ }
+ function guideName(guide:Walker){
+  return guide.ambient??(guide.role==='student'?'Sam':places.find(place=>place.id===guide.id)!.host);
+ }
  const actions=useMemo(()=>{
   const result:Action[]=people.filter(guide=>!guide.ambient).map(guide=>{
-   const name=guide.role==='host'?places.find(o=>o.id===guide.id)!.host:'Sam';
-   return {id:guide.id+'-'+guide.role,at:guide.at,label:'Talk to '+name,run:()=>callbacks.current.onTalk(guide.id,guide.role)};
+   const name=guideName(guide),staffName=guideStaffName(guide);
+   return {id:guide.id+'-'+guide.role,at:guide.at,label:staffName?'Talk to virtual guide':'Talk to '+name,run:()=>callbacks.current.onTalk(guide.id,guide.role,staffName??name)};
   });
   if(station&&!p.chaser)result.push({id:'quiz',at:[station.x,station.z],label:p.coursePreview?'View course details':'Open subject quiz',run:()=>{keys.current.clear();callbacks.current.onQuiz(station.subject);}});
-  if(p.room==='orchestra')for(const i of instruments)result.push({id:'instrument-'+i.name,at:[i.x,i.z],label:'Play '+i.name,run:()=>{keys.current.clear();callbacks.current.onInstrument(i.name);}});
+  if(p.room==='orchestra'&&!p.chaser)for(const i of instruments)result.push({id:'instrument-'+i.name,at:[i.x,i.z],label:'Play '+i.name,run:()=>{keys.current.clear();callbacks.current.onInstrument(i.name);}});
   for(const d of exits)result.push({id:d.id,at:d.at,label:d.face.label,run:()=>crossing.current(d)});
   return result;
- },[exits,people,station,p.chaser,p.room,p.coursePreview]);
+ },[exits,people,station,p.chaser,p.room,p.coursePreview,p.staffName]);
  useEffect(()=>{
   const canvas=gl.domElement;
   const clear=()=>keys.current.clear();
@@ -440,7 +457,7 @@ function World(p:Props){
     while(part&&part.parent!==actors)part=part.parent;
     const walker:Walker|undefined=part?.userData.walker;
     if(!walker||walker.ambient)return false;
-    callbacks.current.onTalk(walker.id,walker.role);
+    callbacks.current.onTalk(walker.id,walker.role,guideStaffName(walker)??guideName(walker));
    }
    return true;
   }
@@ -499,14 +516,21 @@ function World(p:Props){
    window.removeEventListener('keydown',keydown);window.removeEventListener('keyup',keyup);
    window.removeEventListener('blur',clear);document.removeEventListener('pointerlockchange',lock);
   };
- },[camera,gl,invalidate]);
+ },[camera,gl,invalidate,p.staffName,p.room]);
  const performanceView=useMemo(()=>{
   const up=new T.Vector3(0,1,0);
   const wide=new T.Vector3(1.62,1.65,-.77),close=new T.Vector3(1.33,1.68,-.19);
   return {wide,close,wideAngle:new T.Matrix4().lookAt(wide,new T.Vector3(0,1.02,1.33),up),
    closeAngle:new T.Matrix4().lookAt(close,new T.Vector3(.1,1.24,1.63),up)};
  },[]);
- useLayoutEffect(()=>{keys.current.clear();invalidate();},[p.heldInstrument,invalidate]);
+ useLayoutEffect(()=>{
+  keys.current.clear();invalidate();
+  if(!p.heldInstrument)return;
+  return ()=>{
+   visitor.model.getObjectByName('Shoulder1')?.scale.setScalar(1);
+   visitor.model.getObjectByName('Shoulder-1')?.scale.setScalar(1);
+  };
+ },[p.heldInstrument,invalidate,visitor]);
  useFrame(({clock},dt)=>{
   if(p.heldInstrument&&avatar.current){
    const player=avatar.current;
@@ -677,14 +701,17 @@ function World(p:Props){
    {[-16,16].map(x=><pointLight key={x} position={[x,6,4]} intensity={40} color="#ffdca6" distance={16}/>)}
   </>}
   {isHall(p.room)&&<directionalLight target={lightTarget} position={[8,13,6]} intensity={1.05} color="#fff4df"/>}
-  {p.chaser&&<FlyingTeacher key={p.serial} name={p.chaser} eye={eye} air={jump} yaw={yaw} onCatch={()=>{keys.current.clear();p.onCatch();}}/>}
+  {p.chaser&&<FlyingTeacher key={p.serial} chaser={p.chaser} eye={eye} air={jump} yaw={yaw} onCatch={()=>{keys.current.clear();p.onCatch();}}/>}
   <primitive object={scenery.model}/>
   {decor&&<primitive object={decor}/>}
   {p.heldInstrument&&<PlayedInstrument key={p.heldInstrument} name={p.heldInstrument} string={p.bowString} onAudioError={p.onInstrumentAudioError}/>}
   {station&&<group ref={computer}><QuizLaptop station={station} course={p.course} previewTitle={p.coursePreview}/></group>}
   <group ref={doorGroup}>{exits.map(d=><DoorPanel key={d.id} passage={d}/>)}</group>
   <group ref={crowd}>{people.map(g=><Guide key={g.id+g.role} walker={g} eye={eye} surface={scenery.surface} room={p.room} started={p.started}
-   speaking={p.speaker===g.id+'/'+g.role} name={g.ambient??(g.role==='student'?'Sam':places.find(place=>place.id===g.id)!.host)}/>)}</group>
+   speaking={p.speaker===g.id+'/'+g.role}
+   staffName={guideStaffName(g)}
+   appearanceKey={g.role==='host'&&g.id===p.room&&roomsWithBoards.includes(g.id)?p.course:undefined}
+   name={guideName(g)}/>)}</group>
   {place&&roomsWithBoards.includes(place.id)&&<group position={boardAt} scale={boardScale}><Whiteboard lesson={p.lesson??place.lesson} board={p.board}/></group>}
   </group>
  </>;

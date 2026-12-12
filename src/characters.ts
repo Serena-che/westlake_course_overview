@@ -4,9 +4,10 @@ import {footwear} from './footwear';
 import {animateCharacter} from './characterMotion';
 import type {Limb} from './characterMotion';
 import {portraitDetails} from './portrait';
+import type {StaffAppearance} from './staffAppearance';
 import type {Surface} from './materials';
 
-// Synthetic guide designs. The school staff credits are independent of the avatars.
+// Default designs for visitors and guides without a reference portrait.
 const styles=[
  {skin:'#b78162',shade:'#9c634c',hair:'#34241d',top:'#314c79',pants:'#494b55',accent:'#b9bac2'},
  {skin:'#98674f',shade:'#754739',hair:'#261f20',top:'#6b493d',pants:'#4a4c50',accent:'#e0c9aa'},
@@ -15,13 +16,13 @@ const styles=[
  {skin:'#815443',shade:'#654034',hair:'#21191b',top:'#4f6857',pants:'#3c4648',accent:'#cad3bb'},
 ] as const;
 
-export function character(name:string,student:boolean,player=false){
+export function character(name:string,student:boolean,player=false,appearance?:StaffAppearance){
  const rig=new T.Group(),hips=new T.Group();
  rig.add(hips);
  const seed=Array.from(name).reduce((n,c)=>((n*31+c.charCodeAt(0))>>>0),0);
  const style=player?{skin:'#d09b83',shade:'#a86c5a',hair:'#211c21',top:'#29272d',pants:'#41434f',accent:'#37343c'}:styles[(seed+Number(student))%styles.length];
- const h=player?1:student?.94+(seed%6)*.007:.98+(seed%8)*.007;
- const {skin,shade,hair,top,pants,accent}=style;
+ const h=player?1:student?.94+(seed%6)*.007:appearance?.stature??(.98+(seed%8)*.007);
+ const {skin,shade,hair,top,pants,accent}={...style,...appearance};
  const cloth:Surface=player?'knit':student?'twill':'plaid';
  const sleeve=student&&!player?'#c1b8a6':top;
  let part=tools();
@@ -96,17 +97,19 @@ export function character(name:string,student:boolean,player=false){
   for(const side of [-1,1])seam([[side*.108,1.25,-.146],[side*.124,1.307,-.043],[side*.118,1.29,.077],[side*.132,1.17,.103],[side*.123,1.04,.081]],.016,'#41505c','twill');
  }else{
   for(const side of [-1,1]){
-   patch([[side*.045,1.347,.047],[side*.098,1.315,.069],[side*.077,1.249,.119],[side*.014,1.294,.108]],top,'twill');
+   patch([[side*.045,1.347,.047],[side*.098,1.315,.069],[side*.077,1.249,.119],[side*.014,1.294,.108]],appearance?.collar??top,'twill');
   }
   seam([[0,.868,.126],[0,1.01,.116],[0,1.17,.133],[0,1.264,.131]],.008,top,'twill');
   for(let i=0;i<5;i++)oval(0,1.235-i*.083,.137-i*.003,.005,.005,.0025,'#c5b99d','metal');
   patch([[.049,1.215,.133],[.122,1.207,.108],[.113,1.151,.102],[.077,1.138,.12],[.049,1.152,.13]],top,'twill');
   seam([[.05,1.205,.135],[.078,1.202,.129],[.119,1.196,.11]],.002,'#ad9d87');
-  seam([[-.05,1.327,.059],[-.031,1.213,.137],[.004,1.108,.143],[.053,1.235,.131],[.048,1.327,.061]],.004,'#7c283e');
-  part.rounded(.004,1.076,.143,.058,.078,.008,.004,'#e0ddcd');
-  part.box(.004,1.096,.149,.049,.013,.002,'#792f40');
-  part.box(-.009,1.069,.149,.017,.021,.002,'#818f95');
-  for(let i=0;i<2;i++)part.box(.013,1.075-i*.009,.149,.018,.002,.002,'#697078');
+  seam([[-.05,1.327,.059],[-.031,1.213,.137],[.004,1.108,.143],[.053,1.235,.131],[.048,1.327,.061]],.004,appearance?.tie??'#7c283e');
+  if(!appearance){
+   part.rounded(.004,1.076,.143,.058,.078,.008,.004,'#e0ddcd');
+   part.box(.004,1.096,.149,.049,.013,.002,'#792f40');
+   part.box(-.009,1.069,.149,.017,.021,.002,'#818f95');
+   for(let i=0;i<2;i++)part.box(.013,1.075-i*.009,.149,.018,.002,.002,'#697078');
+  }
  }
  const chest=joint('Chest',0,.917,0,hips);
  oval(0,.844,-.005,.171,.095,.098,pants,'denim');
@@ -156,7 +159,7 @@ export function character(name:string,student:boolean,player=false){
   pos.setXYZ(i,x*(y<0?1+.24*y:1),y,z+contour*Math.max(0,z));
  }
  skull.computeVertexNormals();
- part.shape(skull,0,1.509,.008,skin,[.096,.127,.093],0,'skin');
+ part.shape(skull,0,1.509,.008,skin,[.096*(appearance?.faceWidth??1),.127,.093],0,'skin');
  for(const side of [-1,1]){
   oval(side*.09,1.501,.002,.018,.029,.012,skin);
   seam([[side*.098,1.519,.013],[side*.105,1.508,.013],[side*.099,1.491,.014]],.003,shade,'skin');
@@ -174,13 +177,19 @@ export function character(name:string,student:boolean,player=false){
  seam([[-.021,1.471,.096],[0,1.467,.1],[.021,1.472,.096]],.0036,lip,'skin');
  if(player)portraitDetails(part);
  else{
+  const haircut=appearance?.haircut;
   // Sweep a side part over the crown. The hairline rises at the temples and falls at the nape.
   const point=(angle:number,t:number):Point=>{
    const front=Math.cos(angle);
    const temple=.22*Math.exp(-((Math.abs(Math.sin(angle))-.96)**2)/.012);
-   const edge=1.69-.59*front+.10*Math.sin(angle*3+.6)+temple+.025*Math.sin(angle*9+1);
+   const edge=haircut==='cropped'?1.39-.42*front:
+    haircut==='short'?1.49-.50*front:
+    haircut==='swept'?1.85-.51*front+.19*Math.sin(angle*2+.7):
+    haircut==='bob'?1.93-.59*front:
+    haircut==='ponytail'?1.61-.63*front:
+    1.69-.59*front+.10*Math.sin(angle*3+.6)+temple+.025*Math.sin(angle*9+1);
    const phi=.018+edge*t,swirl=angle+.80*(1-t);
-   return [(.104+.005*Math.sin(swirl))*Math.sin(phi)*Math.sin(swirl),1.537+.12*Math.cos(phi),-.004+.105*Math.sin(phi)*Math.cos(swirl)];
+   return [(.104+.005*Math.sin(swirl))*Math.sin(phi)*Math.sin(swirl),1.537+(haircut==='cropped'?.105:.12)*Math.cos(phi),-.004+.105*Math.sin(phi)*Math.cos(swirl)];
   };
   const geo=new T.SphereGeometry(1,40,22);
   const p=geo.attributes.position;
@@ -191,7 +200,34 @@ export function character(name:string,student:boolean,player=false){
    const angle=i*Math.PI/16;
    seam(Array.from({length:7},(_,j)=>point(angle,.11+j*.143)),.0015,i%4===0?shine:hair,'hair');
   }
-  if(!student&&seed%3===0){
+  if(haircut==='bob'){
+   for(const side of [-1,1]){
+    oval(side*.079,1.485,-.036,.033,.089,.068,hair,'hair');
+    for(let i=0;i<6;i++)seam([[side*.081,1.55,-.074+i*.017],[side*.107,1.492,-.073+i*.017],[side*.092,1.419,-.065+i*.017]],.002,shine,'hair');
+   }
+   oval(0,1.478,-.055,.088,.080,.045,hair,'hair');
+  }
+  if(haircut==='ponytail'){
+   oval(0,1.506,-.118,.041,.036,.037,'#534b58','fabric');
+   oval(0,1.437,-.142,.048,.099,.046,hair,'hair');
+   oval(.012,1.365,-.129,.037,.062,.037,shine,'hair');
+  }
+  if(appearance?.haircut==='curly'){
+   for(const side of [-1,1])for(let i=0;i<16;i++){
+    const angle=i*2.39;
+    oval(side*(.085+.032*Math.cos(angle)),1.53-i*.015,-.030+.044*Math.sin(angle),.031,.039,.039,i%3===0?shine:hair,'hair');
+   }
+  }
+  const beard=appearance?.beard;
+  if(beard){
+   for(const side of [-1,1]){
+    seam([[side*.084,1.485,.038],[side*.068,1.454,.057],[side*.037,1.422,.073],[0,1.413,.077]],.011,beard,'hair');
+    seam([[side*.037,1.474,.095],[side*.024,1.484,.104],[side*.006,1.482,.111]],.005,beard,'hair');
+    oval(side*.040,1.438,.064,.030,.021,.026,beard,'hair');
+   }
+   oval(0,1.432,.076,.039,.032,.016,beard,'hair');
+  }
+  if(appearance?appearance.glasses:!student&&seed%3===0){
    for(const side of [-1,1]){
     seam([[side*.013,1.547,.107],[side*.037,1.55,.107],[side*.062,1.545,.093],[side*.055,1.528,.099],[side*.031,1.525,.107],[side*.015,1.531,.108],[side*.013,1.547,.107]],.0025,'#433a40','metal');
    }
