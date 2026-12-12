@@ -1,0 +1,272 @@
+[
+  {
+    "id": "robotics",
+    "name": "Robotics",
+    "category": "Academics",
+    "host": "Riley",
+    "role": "Virtual workshop guide",
+    "intro": "Explore a workshop with a tabletop drive base.",
+    "lesson": "How a robot steers",
+    "topic": "Introduce drive bases, motors, sensors and teamwork. The tour workshop draws on district project photographs."
+  },
+  {
+    "id": "commons",
+    "name": "Westbank Drive",
+    "category": "Campus life",
+    "host": "Avery",
+    "role": "Student guide",
+    "intro": "The campus frontage on Westbank Drive.",
+    "lesson": "Find your next stop",
+    "topic": "Introduce the tour stops and help visitors choose a subject to explore."
+  },
+  {
+    "id": "math",
+    "name": "Mathematics hall",
+    "category": "Academics",
+    "host": "Ms. Rivera",
+    "role": "Virtual course tutor",
+    "intro": "Follow a line from its equation to its graph in the Algebra I classroom.",
+    "lesson": "Slope and intercept",
+    "topic": "Algebra I (MA224) earns one credit. Students work with equations, functions, factoring and graphs. Teach slope with a worked example.",
+    "source": "https://whs.eanesisd.net/coursecatalog/courses/math",
+    "teacher": {
+      "name": "Kennie Petersen",
+      "source": "https://sites.google.com/eanesisd.net/whskpetersen/algebra-1"
+    },
+    "course": "Algebra I"
+  },
+  {
+    "id": "algebra2",
+    "name": "Algebra II",
+    "course": "Algebra II",
+    "category": "Academics",
+    "host": "Ms. Rivera",
+    "role": "Virtual course tutor",
+    "intro": "Factor quadratics, interpret growth rates and explore complex numbers.",
+    "lesson": "Quadratics and exponential growth",
+    "topic": "Factor quadratics, interpret growth rates and explore complex numbers.",
+    "source": "https://whs.eanesisd.net/coursecatalog/courses/math"
+  },
+  {
+    "id": "geometry",
+    "name": "Geometry",
+    "course": "Geometry",
+    "category": "Academics",
+    "host": "Ms. Rivera",
+    "role": "Virtual course tutor",
+    "intro": "Use angle relationships, transformations and scale factors to solve geometric problems.",
+    "lesson": "Similarity and measurement",
+    "topic": "Use angle relationships, transformations and scale factors to solve geometric problems.",
+    "source": "https://whs.eanesisd.net/coursecatalog/courses/math"
+  },
+  {
+    "id": "precalculus",
+    "name": "Precalculus",
+    "course": "Precalculus",
+    "category": "Academics",
+    "host": "Ms. Rivera",
+    "role": "Virtual course tutor",
+    "intro": "Connect radians and the unit circle to periodic functions, vectors and composition.",
+    "lesson": "The unit circle and functions",
+    "topic": "Connect radians and the unit circle to periodic functions, vectors and composition.",
+    "source": "https://whs.eanesisd.net/coursecatalog/courses/math"
+  },
+  {
+    "id": "science",
+    "name": "Science laboratory",
+    "category": "Academics",
+    "host": "Mr. Brooks",
+    "role": "Virtual course tutor",
+    "intro": "Explore the structures that keep cells alive at the biology lab benches.",
+    "lesson": "Inside a plant cell",
+    "topic": "Biology I (SC310) is a one-credit grade 9 course covering cells, genetics, evolution, systems and ecology. Teach cell structure.",
+    "source": "https://whs.eanesisd.net/coursecatalog/courses/science/science-courses",
+    "teacher": {
+      "name": "Brittany Rosch",
+      "source": "https://www.eanesisd.net/post/~board/eanespiration/post/whs-eanespiration-winners-2026-1774372387852"
+    },
+    "course": "Biology I"
+  },
+  {
+    "id": "english",
+    "name": "Humanities hall",
+    "category": "Academics",
+    "host": "Ms. Chen",
+    "role": "Virtual course tutor",
+    "intro": "Take a seat in English I to explore how a writer builds a scene.",
+    "lesson": "Reading for inference",
+    "topic": "English I explores reading and writing. Use original short passages to teach close reading and use of evidence.",
+    "source": "https://whs.eanesisd.net/coursecatalog/courses/la/courses",
+    "teacher": {
+      "name": "Cindy Bogard",
+      "source": "https://sites.google.com/eanesisd.net/whscbogard"
+    },
+    "course": "English I"
+  },
+  {
+    "id": "humanGeography",
+    "name": "Human Geography",
+    "course": "Human Geography",
+    "category": "Academics",
+    "host": "Ms. Chen",
+    "role": "Virtual course tutor",
+    "intro": "Explore how migration, culture and land use shape places.",
+    "lesson": "Reading patterns on a map",
+    "topic": "Teach population density, migration, cultural diffusion, urbanization and land use with short examples and map comparisons.",
+    "source": "https://whs.eanesisd.net/coursecatalog"
+  },
+  {
+    "id": "chinese",
+    "name": "Chinese",
+    "course": "Chinese",
+    "category": "Academics",
+    "host": "Ms. Chen",
+    "role": "Virtual course tutor",
+    "intro": "Meet a classmate in Mandarin. Read simplified characters with pinyin, introduce yourself and ask everyday questions.",
+    "lesson": "Meeting a classmate",
+    "topic": "Teach beginner Mandarin with simplified characters, tone-marked pinyin and English meanings. Practice greetings, names, numbers, time and simple questions.",
+    "source": "https://whs.eanesisd.net/coursecatalog"
+  },
+  {
+    "id": "gym",
+    "name": "Competition Gym",
+    "category": "Athletics",
+    "host": "Coach Ellis",
+    "role": "PE teacher",
+    "intro": "Visit the hardwood court and talk through the basics of team play.",
+    "lesson": "Court spacing",
+    "topic": "Teach basketball spacing, passing and teamwork."
+  },
+  {
+    "id": "stadium",
+    "name": "Chaparral Stadium",
+    "category": "Athletics",
+    "host": "Jordan",
+    "role": "Student athlete",
+    "intro": "Step onto the turf and explore the field from the sidelines.",
+    "lesson": "Reading the field",
+    "topic": "Explain the football field, downs and scoring. Westlake athletics lists Ebbie Neptune Field and seating for approximately 10,000 spectators across the home and visiting stands."
+  },
+  {
+    "id": "office",
+    "name": "Principal’s office",
+    "category": "Campus life",
+    "host": "Dr. Lane",
+    "role": "Principal guide",
+    "intro": "Drop into the welcome office for a conversation about school life.",
+    "lesson": "Choosing your courses",
+    "topic": "Help visitors explore interests and refer official scheduling questions to the school catalog."
+  },
+  {
+    "id": "corridor",
+    "name": "Classroom corridor",
+    "category": "Academics",
+    "host": "Alex",
+    "role": "Student ambassador",
+    "intro": "Walk past the lockers and choose a classroom door to meet its teacher.",
+    "lesson": "Exploring the academic halls",
+    "topic": "Introduce Algebra I, Biology I and English I and help visitors choose a classroom."
+  },
+  {
+    "id": "pac",
+    "name": "Performing Arts Center",
+    "category": "Arts",
+    "host": "Ms. Torres",
+    "role": "Theatre guide",
+    "intro": "Orchestra and parterre seating",
+    "lesson": "Orchestra and parterre seating",
+    "topic": "The Westlake Community Performing Arts Center has about 1,086 seats: orchestra 670, left parterre 210, right parterre 206. The two parterres can turn away from the main stage to serve as separate venues. Explain theatre production and acoustics."
+  },
+  {
+    "id": "aquatics",
+    "name": "Eanes Aquatics Center",
+    "category": "Athletics",
+    "host": "Coach Reed",
+    "role": "Aquatics guide",
+    "intro": "Competitive swimming",
+    "lesson": "Competitive swimming",
+    "topic": "Explain swim meets, lanes, and reading a pace clock. The Eanes Aquatics Center is an indoor school and community swimming facility."
+  },
+  {
+    "id": "wacc",
+    "name": "Westlake Athletic & Community Center",
+    "category": "Athletics",
+    "host": "Coach Park",
+    "role": "Athletics guide",
+    "intro": "Indoor team sports",
+    "lesson": "Indoor team sports",
+    "topic": "Explain court sports and how multi-use practice facilities are set up."
+  },
+  {
+    "id": "ninth",
+    "name": "Ninth Grade Center",
+    "category": "Academics",
+    "host": "Maya",
+    "role": "Student ambassador",
+    "intro": "Starting high school",
+    "lesson": "Starting high school",
+    "topic": "The three-story Ninth Grade Center was built with a library, cafeteria, black box theatre, and gym. Help visitors explore ninth grade course choices without inventing schedules."
+  },
+  {
+    "id": "pe",
+    "name": "PE Gym",
+    "category": "Athletics",
+    "host": "Coach Diaz",
+    "role": "PE teacher",
+    "intro": "Movement and fitness",
+    "lesson": "Movement and fitness",
+    "topic": "Explain team movement, warm-ups, and fundamentals of fitness."
+  },
+  {
+    "id": "tennis",
+    "name": "Chaparral Tennis Complex",
+    "category": "Athletics",
+    "host": "Casey",
+    "role": "Virtual tennis guide",
+    "intro": "Walk the courts beside the softball field.",
+    "lesson": "singles, doubles and scoring",
+    "topic": "Teach tennis scoring, the singles and doubles lines, and serving. Westlake Nation lists Jeff Savage as Head Tennis coach. Do not speak on his behalf or invent practice schedules.",
+    "teacher": {
+      "name": "Jeff Savage",
+      "title": "Westlake head tennis coach",
+      "source": "https://www.westlakenation.com/teams/tennis"
+    }
+  },
+  {
+    "id": "orchestra",
+    "name": "Orchestra Room",
+    "category": "Fine Arts",
+    "host": "Alex",
+    "role": "Virtual rehearsal guide",
+    "intro": "Try the instruments in the rehearsal room.",
+    "lesson": "Orchestral timbre",
+    "topic": "Compare how bows set violin, viola, cello and double bass strings in motion with the plucked strings of a harp."
+  },
+  {
+    "id": "band",
+    "name": "Band Room",
+    "category": "Fine Arts",
+    "host": "Alex",
+    "role": "Virtual rehearsal guide",
+    "intro": "Walk through the wind ensemble rehearsal setup.",
+    "lesson": "Ensemble rehearsal",
+    "topic": "Explore concert band rehearsals and section roles."
+  },
+  {
+    "id": "choir",
+    "name": "Choir Room",
+    "category": "Fine Arts",
+    "host": "Alex",
+    "role": "Virtual rehearsal guide",
+    "intro": "See the choral risers and rehearsal piano.",
+    "lesson": "Choral rehearsal",
+    "topic": "Explore vocal blend, diction and ensemble rehearsal."
+  },
+  {"id": "csLab", "name": "Computer Science Lab", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Explore programming and computer science at the lab computers.", "lesson": "Programming lab", "topic": "Teach computer science using short original examples."},
+  {"id": "apcsp", "name": "AP Computer Science Principles", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Algorithms, data, abstraction and the impact of computing.", "lesson": "AP Computer Science Principles", "topic": "Algorithms, data, abstraction and the impact of computing.", "course": "AP Computer Science Principles"},
+  {"id": "apcsa", "name": "AP Computer Science A", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Write and trace Java programs with loops, classes, arrays and lists.", "lesson": "AP Computer Science A", "topic": "Write and trace Java programs with loops, classes, arrays and lists.", "course": "AP Computer Science A"},
+  {"id": "cs2", "name": "Computer Science II", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Use linked lists, stacks, queues, maps and trees in larger programming projects.", "lesson": "Computer Science II", "topic": "Use linked lists, stacks, queues, maps and trees in larger programming projects.", "course": "Computer Science II"},
+  {"id": "cs3", "name": "Computer Science III", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Develop larger software projects that may include databases, graphics or apps.", "lesson": "Computer Science III", "topic": "Develop larger software projects that may include databases, graphics or apps.", "course": "Computer Science III"},
+  {"id": "csStudy", "name": "Computer Science Independent Study", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Plan, build and test a substantial independent programming project.", "lesson": "Computer Science Independent Study", "topic": "Plan, build and test a substantial independent programming project.", "course": "Computer Science Independent Study"},
+  {"id": "apCyber", "name": "AP Cybersecurity", "category": "Academics", "host": "Morgan", "role": "Virtual course tutor", "intro": "Explore defensive security, digital integrity, privacy and risk assessment.", "lesson": "AP Cybersecurity", "topic": "Explore defensive security, digital integrity, privacy and risk assessment.", "course": "AP Cybersecurity"}
+]
