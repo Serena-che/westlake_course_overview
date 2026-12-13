@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
-import catalog from '../public/course-catalog.json';
-import places from '../public/places.json';
+import catalog from '../public/course-catalog.json' with { type: 'json' };
+import places from '../public/places.json' with { type: 'json' };
 
 const courseRooms: Record<string, string> = {
   english: 'english', history: 'english', math: 'math', science: 'science', cs: 'csLab',
