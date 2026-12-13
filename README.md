@@ -43,9 +43,7 @@ npm run build
 node --test scripts/*.test.mjs
 ```
 
-Vite builds the frontend into `dist/` and copies the PHP endpoint to `dist/api/chat.php`. To test the build locally, run `php -S 127.0.0.1:8080 -t dist` and open [the built tour](http://127.0.0.1:8080/). The tests check room footprints, doorway alignment, and walking surfaces.
-
-For deployment, upload the **contents of `dist/`** to a directory served by PHP. Set `OPENAI_API_KEY` in the PHP environment. If you use a file, the chat endpoint looks for `.env` one directory above the deployed site directory. Keep it outside the web root. Live chat requires outbound HTTPS, available OpenAI API quota, and a writable PHP temporary directory for rate limiting.
+Vite builds the frontend into `dist/`. Run `npx vite preview` to preview the built frontend locally, or `vercel dev` to exercise the chat endpoint. The tests check room footprints, doorway alignment, and walking surfaces.
 
 ## References and model fidelity
 
@@ -67,7 +65,7 @@ The map and stadium photograph supplied with the project establish the campus’
 
 ## Deploy on Vercel
 
-Vercel uses the Vite preset and serves the Node.js function at `/api/chat`. To enable live guide conversations, set `OPENAI_API_KEY`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN` in the deployment's environment. The shared Redis limiter allows 20 requests per IP in a rolling 10-minute window. Local development can omit Redis.
+Vercel uses the Vite preset and serves the Node.js function at `/api/chat`. To enable live guide conversations, set `OPENAI_API_KEY` in the deployment's environment. The endpoint has no per-visitor rate limit. OpenAI API quota and rate limits still apply.
 
 ## Audio credits
 

@@ -1,4 +1,3 @@
-import { createHash, randomUUID } from 'node:crypto';
 import catalog from '../public/course-catalog.json' with { type: 'json' };
 import places from '../public/places.json' with { type: 'json' };
 
@@ -23,34 +22,6 @@ const fail = (status: number, error: string) => json({ error }, status);
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-const reserveRequest = `
-redis.call('ZREMRANGEBYSCORE', KEYS[1], '-inf', ARGV[1] - 600000)
-if redis.call('ZCARD', KEYS[1]) >= 20 then return 0 end
-redis.call('ZADD', KEYS[1], ARGV[1], ARGV[2])
-redis.call('PEXPIRE', KEYS[1], 600000)
-return 1
-`;
-
-async function allowRequest(request: Request) {
-  const { UPSTASH_REDIS_REST_URL: url, UPSTASH_REDIS_REST_TOKEN: token, VERCEL_ENV: environment } = process.env;
-  if (!url || !token) {
-    if (!environment || environment === 'development') return true;
-    throw new Error('Rate limiter is not configured');
-  }
-  const address = request.headers.get('x-vercel-forwarded-for')?.split(',')[0].trim() || 'unknown';
-  const ipHash = createHash('sha256').update(address).digest('hex');
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(['EVAL', reserveRequest, 1, `chapquest:chat:${environment ?? 'local'}:${ipHash}`, Date.now(), randomUUID()]),
-    signal: AbortSignal.timeout(4_000),
-  });
-  if (!response.ok) throw new Error('Rate limiter request failed');
-  const { result } = await response.json();
-  if (result !== 0 && result !== 1) throw new Error('Unexpected limiter response');
-  return result === 1;
 }
 
 const schema = {
@@ -117,11 +88,6 @@ export default {
 
     const key = process.env.OPENAI_API_KEY;
     if (!key) return fail(503, 'The server needs its OpenAI key.');
-    try {
-      if (!await allowRequest(request)) return fail(429, 'Please try again in a few minutes.');
-    } catch {
-      return fail(503, 'Chat is busy.');
-    }
 
     const hostIdentity = 'teacher' in place && place.teacher?.name
       ? 'a virtual guide for this stop'
