@@ -52,7 +52,7 @@ export function Conversation({speaker,name,lesson,history,onClose,onReply}:Props
   const controller=new AbortController();request.current=controller;
   setDraft('');setSent(question);setLines([]);setIndex(0);setBusy(true);setError('');
   try{
-   const response=await fetch('./api/chat.php',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
+   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,
     body:JSON.stringify({place:speaker.id,role:speaker.role,message:question,history:history.slice(-6)})});
    const data=await response.json();
    if(!response.ok)throw new Error(data.error??'Couldn’t send your question.');

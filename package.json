@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "dev": "node scripts/dev.mjs",
+    "dev": "vite",
     "build": "tsc --noEmit && vite build"
   },
   "keywords": [],
@@ -19,11 +19,15 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.3.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.1"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

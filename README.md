@@ -13,16 +13,16 @@
 
 ## Run locally
 
-Install Node.js 24 with npm and PHP 8.1 or newer with the cURL and mbstring extensions. Use a browser with WebGL 2. From the project directory, run:
+Install Node.js 24 with npm and use a browser with WebGL 2. From the project directory, run:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [the local tour](http://127.0.0.1:5173/). The dev launcher starts Vite on port 5173 and PHP’s built-in server on port 8000 with `public/` as its document root. Vite forwards `/api` requests to PHP. Press **Ctrl+C** to stop both servers. [Dev launcher](scripts/dev.mjs) · [Vite configuration](vite.config.js)
+Open [the local tour](http://localhost:5173/). For local guide conversations, install the Vercel CLI, copy `.env.example` to `.env.local`, set `OPENAI_API_KEY`, and run `vercel dev`. Open the URL printed by the CLI.
 
-To enable live guide conversations, set `OPENAI_API_KEY` in the PHP process environment or in a local `.env` at the project root. Git ignores `.env`. The PHP endpoint reads the key server-side. The catalog, tour, quizzes, and instruments work without an API key. The default dialogue model is `gpt-4.1-mini`. Set `OPENAI_MODEL=gpt-4.1-nano` to select the smaller supported model.
+The catalog, tour, quizzes, and instruments work without an API key. The server-side function defaults to `gpt-4.1-mini`. Set `OPENAI_MODEL=gpt-4.1-nano` to select the smaller supported model.
 
 | Control | Action |
 | --- | --- |
@@ -64,6 +64,10 @@ The map and stadium photograph supplied with the project establish the campus’
 | Chaparral Stadium | Supplied stadium photograph, [Westlake Nation stadium information](https://www.westlakenation.com/info/facilities/stadium), [Eanes ISD track project](https://whs.eanesisd.net/news-post/~board/district-news/post/2023-bond-project-purchases-approved-1702671420027) | Full-length field, yard and hash marks, blue end zones, red running track, red home chairbacks, smaller visiting stands, glazed press box with twin roof caps, floodlights and a representative perimeter fence. The fence opening is positioned for the virtual tour. Stadium finishes, markings and ancillary details are simplified. |
 | Athletics and outbuildings | [Westlake Nation facilities](https://www.westlakenation.com/info/facilities), [Dunaway project overview](https://dunaway.com/project/westlake-high-school-extracurricular-facilities/), [district aquatics opening](https://resources.finalsite.net/images/v1648142435/eanesisdnet/qyzmtje85l2b1fndf7tw/AquaticsCenterGrandOpening.pdf#page=1) | Competition Gym, PE Gym, WACC, aquatic center, baseball and softball diamonds, tennis complex, practice fields and robotics building. The WACC courts and turf, glazed pool hall, competition gym, tennis courts and robotics workshop use published facility photographs. The PE gym and smaller outbuildings remain approximate. |
 | Academic buildings | [Guerra Engineering’s Ninth Grade Center project](https://guerra.com/guerraprojects/westlake-high-school-9th-grade-center-austin-texas/), [Westlake course catalog](https://whs.eanesisd.net/coursecatalog) | Walkable three-story Ninth Grade Center with a library and black box theater. District renovation photos inform the dining commons and design lab. The corridor, individual classrooms and office are representative interiors. Guide characters are fictional. |
+
+## Deploy on Vercel
+
+Vercel uses the Vite preset and serves the Node.js function at `/api/chat`. To enable live guide conversations, set `OPENAI_API_KEY`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN` in the deployment's environment. The shared Redis limiter allows 20 requests per IP in a rolling 10-minute window. Local development can omit Redis.
 
 ## Audio credits
 
